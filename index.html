@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AYUSH.exe — Brother Support System</title>
+<style>
+:root{--bg:#080b12;--panel:#101722;--panel2:#151f2d;--line:#29384a;--green:#83f7b5;--cyan:#77dcff;--pink:#ff83ad;--yellow:#ffe28a;--text:#edf5fb;--muted:#91a2b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#23365a 0,transparent 48%),var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}.wrap{width:min(1040px,92vw);margin:auto;padding:22px 0 50px}
+nav{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 17px}.logo{font-weight:950;letter-spacing:1px}.logo b{color:var(--green)}.online{font-size:11px;color:var(--green)}.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 12px var(--green)}
+.hero{padding:46px 0 25px;text-align:center}.tag{color:var(--cyan);font-size:11px;letter-spacing:2px}.hero .mascot{font-size:57px;margin:14px 0 2px;animation:bob 2.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}h1{font-size:clamp(35px,7vw,68px);line-height:.98;letter-spacing:-3px;margin:10px 0 14px}h1 em{font-style:normal;color:var(--green);text-shadow:0 0 24px #83f7b533}.hero p{font:15px/1.7 system-ui,sans-serif;color:#a9bac9;max-width:700px;margin:0 auto}.hero p strong{color:var(--pink)}
+.ribbon{display:inline-block;margin-top:17px;border:1px solid #725c2b;background:#2a2415;color:var(--yellow);padding:8px 12px;border-radius:6px;font-size:11px;transform:rotate(-1deg)}
+.layout{display:grid;grid-template-columns:1.08fr .92fr;gap:15px}.panel{background:linear-gradient(145deg,#121c29,#0d141e);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 18px 45px #0004}.bar{height:40px;background:#172231;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 13px;font-size:11px;color:var(--muted)}.lights{display:flex;gap:6px}.lights i{width:8px;height:8px;border-radius:50%;background:#ff7180}.lights i:nth-child(2){background:#ffdb72}.lights i:nth-child(3){background:#83f7b5}.body{padding:19px}.terminal{background:#05090e;border:1px solid #25394a;border-radius:9px;padding:14px;font-size:11px;line-height:1.9;color:#a8bac8;min-height:145px}.prompt{color:var(--green)}.cursor{display:inline-block;width:7px;height:13px;background:var(--green);vertical-align:middle;animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.code{font-size:12px;line-height:2;color:#b8c9d6;white-space:pre-wrap}.kw{color:#d3a2ff}.str{color:var(--green)}.fn{color:var(--cyan)}.comment{color:#71879b}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.stat{border:1px solid var(--line);border-radius:8px;padding:11px;background:#0b121b}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{display:block;margin-top:6px;color:var(--green);font-size:17px}.request h2{font-size:18px;margin:0}.request h2 span{color:var(--green)}.muted{color:var(--muted);font-size:11px;line-height:1.65}.alert{margin:14px 0;padding:12px;border:1px dashed #9b5770;border-radius:8px;background:#281723;color:#ffc0d3;font-size:11px;line-height:1.7}.amounts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}.amounts button,.secondary{background:#152231;color:var(--text);border:1px solid #34495b;border-radius:8px;padding:12px;font:inherit;cursor:pointer}.amounts button:hover,.amounts button.active{border-color:var(--green);color:var(--green);background:#122b27}.field{display:flex;gap:8px;align-items:center;margin:9px 0 13px}.field span{font-size:19px;color:var(--green)}input{width:100%;min-width:0;background:#080e15;border:1px solid #34495b;border-radius:8px;padding:12px;color:white;font:inherit;outline:none}input:focus{border-color:var(--green)}.primary{width:100%;border:0;border-radius:8px;background:var(--green);color:#07120c;padding:14px;font:900 13px ui-monospace,monospace;cursor:pointer;box-shadow:0 4px 0 #39865b}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.error{min-height:18px;color:var(--pink);font-size:11px;margin-top:10px}.meter{height:7px;background:#1b2a38;border-radius:20px;overflow:hidden;margin:10px 0}.meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .5s}.payment{display:none;margin-top:16px;min-height:65vh}.payment-page-active .hero,.payment-page-active .layout{display:none}.payment-page-active .payment{display:block;margin-top:30px}.payment-page-active .payment .body{padding:clamp(20px,5vw,42px)}.qr{width:min(250px,100%);aspect-ratio:1;border:1px dashed #688093;border-radius:12px;background:#08111a;display:grid;place-items:center;text-align:center;padding:20px;margin:16px auto;color:var(--muted);font-size:12px;line-height:1.7}.qr b{display:block;color:var(--green);font-size:14px;margin-bottom:7px}.notice{background:#211d12;border-left:2px solid var(--yellow);padding:11px;text-align:left;color:#d8c998;font-size:10px;line-height:1.7;margin:13px 0}.secondary{padding:10px 14px;color:var(--muted)}.footer{text-align:center;color:#617487;font-size:10px;line-height:1.9;margin-top:25px}.think-overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#02060bd9;backdrop-filter:blur(7px)}.think-overlay.show{display:flex}.think-modal{width:min(460px,100%);background:linear-gradient(145deg,#172536,#0b121c);border:1px solid var(--green);border-radius:16px;padding:23px;box-shadow:0 25px 90px #000b,0 0 35px #83f7b522;text-align:center;animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}.think-modal .big{font-size:42px}.think-modal h2{color:var(--yellow);font-size:22px;margin:8px 0}.think-modal p{color:#b6c6d3;font:14px/1.6 system-ui,sans-serif}.think-lines{display:grid;gap:8px;text-align:left;margin:17px 0}.think-lines div{padding:10px 12px;border:1px solid #34495b;background:#0a131d;border-radius:8px;color:#e4edf4;font-size:12px;line-height:1.5}.think-lines div:first-child{border-color:#725c2b;color:var(--yellow)}.think-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.think-actions button{min-width:0}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,130px);opacity:0;transition:.35s;background:#172536;border:1px solid var(--green);color:var(--text);padding:13px 17px;border-radius:10px;box-shadow:0 12px 35px #0008;max-width:90vw;text-align:center;font-size:12px;z-index:5}.toast.show{transform:translate(-50%,0);opacity:1}.boot{position:fixed;inset:0;background:#05090e;z-index:10;display:grid;place-items:center;padding:25px;transition:opacity .5s}.boot.hide{opacity:0;pointer-events:none}.bootbox{width:min(520px,100%);color:var(--green);font-size:12px;line-height:2}.boot h2{color:var(--text);font-size:clamp(23px,5vw,34px);line-height:1.2}.bootbar{height:7px;background:#1a2a35;border-radius:10px;overflow:hidden;margin-top:16px}.bootbar span{display:block;width:0;height:100%;background:var(--green);transition:width 2.2s}.boot small{color:var(--muted)}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.hero{padding-top:35px}.body{padding:15px}.online{text-align:right}.nav{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="boot" id="boot"><div class="bootbox"><div>AYUSH_OS // BOOT SEQUENCE v4.2</div><h2>Initializing Brother Support System<span style="color:var(--pink)">...</span></h2><div id="bootText">Loading sibling relationship database...</div><div class="bootbar"><span id="bootProgress"></span></div><small>Warning: excessive cuteness and financial requests detected.</small></div></div>
+<main class="wrap">
+<nav><div class="logo">~/ <b>AYUSH.exe</b> <span style="color:var(--muted)">— bro-fund</span></div><div class="online"><span class="led"></span>AYUSH ONLINE · WALLET OFFLINE</div></nav>
+<header class="hero"><div class="tag">// TOP SECRET FAMILY PROJECT · ACCESS LEVEL: BIG BROTHER</div><div class="mascot">🧑‍💻💸</div><h1>HELLO, <em>AYUSH.</em><br>YOUR BROTHER NEEDS A PATCH.</h1><p>Dear Ayush, your little brother's wallet has encountered an <strong>unexpected financial exception</strong>. We tried turning it off and on again. Still ₹0. Please review the support request below.</p><div class="ribbon">⚠ URGENT: BROTHER RUNNING ON 2% BALANCE</div></header>
+<div class="layout">
+<section class="panel"><div class="bar"><span>little_brother.js</span><div class="lights"><i></i><i></i><i></i></div></div><div class="body">
+<div class="code"><span class="kw">const</span> littleBrother = {
+  name: <span class="str">"your favourite headache"</span>,
+  wallet: <span class="str">"undefined"</span>,
+  hungerLevel: <span class="str">"probably high"</span>,
+  respectForAyush: <span class="str">"infinite"</span>
+};
+
+<span class="kw">async function</span> <span class="fn">requestBhaiSupport</span>() {
+  <span class="comment">// A very advanced financial algorithm</span>
+  <span class="kw">return</span> <span class="str">"Ayush bhai, please send ₹500+"</span>;
+}</div>
+<div class="terminal"><div><span class="prompt">ayush@family-server:~$</span> run wallet_diagnostics</div><div id="diagnostics">Connecting to little brother's wallet...</div><div><span class="prompt">system@family-server:~$</span> <span id="typed"></span><span class="cursor"></span></div></div>
+<div class="stats"><div class="stat"><small>WALLET BALANCE</small><b>₹ 0.00</b></div><div class="stat"><small>DRAMA LEVEL</small><b>MAXIMUM</b></div><div class="stat"><small>BIG BROTHER</small><b>AYUSH 👑</b></div><div class="stat"><small>HOPE OF FUNDING</small><b>99.9%</b></div></div>
+</div></section>
+<section class="panel request"><div class="bar"><span>funding_request.json</span><span style="color:var(--green)">● awaiting approval</span></div><div class="body">
+<h2>Configure your <span>generosity.</span></h2><p class="muted">Ayush, choose a contribution. The minimum is ₹500. The maximum is limited only by your legendary big-brother energy.</p>
+<div class="alert">🚨 <b>IMPORTANT NOTICE:</b> Your little brother has tried hard work, saving money and checking his pockets. All methods returned the same error: <b>INSUFFICIENT FUNDS.</b></div>
+<div class="muted">SELECT YOUR BROTHERHOOD PLAN</div>
+<div class="amounts" id="amounts"><button class="active" data-value="500">₹500 · Basic Hero</button><button data-value="1000">₹1,000 · Super Bhai</button><button data-value="2000">₹2,000 · Legend</button><button data-value="5000">₹5,000 · GOAT Ayush</button></div>
+<label class="muted" for="custom">CUSTOM AMOUNT · UNLIMITED GENEROSITY</label><div class="field"><span>₹</span><input id="custom" type="number" min="500" step="1" placeholder="500 or more..."></div>
+<div class="meter"><span id="meter"></span></div><div class="muted" id="meterText">Generosity meter is waiting for Ayush...</div>
+<button class="primary" id="submit">APPROVE BROTHER'S REQUEST →</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px"><button class="secondary" id="think">🤔 Let me think...</button><button class="secondary" id="generous">😎 I am a generous brother</button></div><div class="error" id="error" role="status"></div>
+<p class="muted" style="margin-top:12px">By clicking, you acknowledge that you are a certified awesome brother. Terms may include random requests in the future. 😌</p>
+</div></section>
+</div>
+<section class="panel payment" id="payment"><div class="bar"><span>payment_portal.html</span><span style="color:var(--green)">● secure QR page</span></div><div class="body" style="text-align:center"><div style="font-size:42px">🏆🎉🕺</div><h2 style="color:var(--green);margin:5px 0">AYUSH, YOU ARE A CERTIFIED LEGEND.</h2><p id="chosen" class="muted"></p><div class="qr"><div><b><div class="qr">
+    <img
+        src="qr.jpeg"
+        alt="Piyush UPI QR Code"
+        style="width:100%; max-width:240px; height:auto; border-radius:12px;"
+    >
+</div></b>Replace this placeholder with your own QR image before sharing the website.</div></div><div style="color:var(--yellow);font-weight:bold">SCAN KARO, BHAI. DUA LAGEGI. 😂❤️</div><div class="notice">This is a demo payment screen. Add your own genuine UPI QR code image here. The website does not collect or verify payments. Confirm the amount in your payment app before sending.</div><button class="secondary" id="back">← Change contribution</button></div></section>
+<footer class="footer">MADE WITH HTML + CSS + JAVASCRIPT + A LITTLE BIT OF SHAME<br>AYUSH SUPPORT SYSTEM © 2026 · "Bhai ho toh Ayush jaisa." ❤️</footer>
+</main>
+<div class="think-overlay" id="thinkOverlay" role="dialog" aria-modal="true" aria-labelledby="thinkTitle">
+  <div class="think-modal">
+    <div class="big">🤔💭</div>
+    <h2 id="thinkTitle">AYUSH IS THINKING...</h2>
+    <p>We detected a decision-making process. Unfortunately, it is taking longer than expected.</p>
+    <div class="think-lines">
+      <div>⏳ Thinking detected... please wait, Ayush.</div>
+      <div>🥹 Bhai, itna mat socho. ₹500 hi toh hai.</div>
+      <div>👀 Your little brother is watching you.</div>
+      <div>🚨 ERROR: Excessive kanjoosi detected.</div>
+      <div>🧓 Decision pending. Your little brother has started ageing.</div>
+    </div>
+    <div class="think-actions">
+      <button class="secondary" id="closeThink">I need more time 😭</button>
+      <button class="primary" id="thinkGenerous" style="margin:0">Fine, I'm a legend 😎</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const boot=document.getElementById('boot'),bootText=document.getElementById('bootText'),bootProgress=document.getElementById('bootProgress');
+const bootMessages=['Loading sibling relationship database...','Detecting legendary big brother: AYUSH...','Scanning little brother wallet...','Wallet balance: ₹0.00. This is not a drill.','Installing emotional blackmail module...','System ready. Please proceed, Ayush.'];
+let step=0;setTimeout(()=>boot.classList.add('hide'),5000);const bootTimer=setInterval(()=>{bootText.textContent=bootMessages[Math.min(step,bootMessages.length-1)];bootProgress.style.width=Math.min(100,(step+1)*17)+'%';step++;if(step>=bootMessages.length){clearInterval(bootTimer);setTimeout(()=>boot.classList.add('hide'),500)}},420);
+let selected=500;const buttons=[...document.querySelectorAll('[data-value]')],custom=document.getElementById('custom'),error=document.getElementById('error');
+const toastMessages=['Ayush bhai, your generosity is buffering... ⏳','Warning: this button may increase your little brother’s happiness by 500%.','System says: Ayush is looking extremely legendary today. 😎','Your wallet called. It said “be a hero”. 😂','Even the calculator is impressed by your kindness.'];
+const thinkMessages=['Thinking detected... please wait, Ayush. 🤔','Bhai, itna mat socho. ₹500 hi toh hai. 😭','Your little brother is watching you. 👀','ERROR: Excessive kanjoosi detected. 😂','A decision is pending. Your little brother has started aging.'];
+let toastIndex=0,thinkIndex=0;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function openPayment(amount){
+  if(!Number.isInteger(amount)||amount<500){error.textContent='ERROR 500: Minimum ₹500 required. Please update your generosity settings. 😭';toast('Ayush bhai, ₹500 se neeche system support nahi karta. 😂');return;}
+  selected=amount;error.textContent='';
+  document.getElementById('chosen').textContent=`Selected contribution: ₹${amount.toLocaleString('en-IN')}. Ayush, your little brother's happiness has been updated successfully.`;
+  document.getElementById('meter').style.width=Math.min(100,amount/5000*100)+'%';
+  document.getElementById('meterText').textContent=`Generosity level: ₹${amount.toLocaleString('en-IN')} — certified LEGEND.`;
+  document.body.classList.add('payment-page-active');
+  document.getElementById('payment').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  toast('REQUEST PROCESSED. AYUSH = LEGEND. 🏆');
+}
+buttons.forEach(b=>b.addEventListener('click',()=>{custom.value='';buttons.forEach(x=>x.classList.toggle('active',x===b));openPayment(Number(b.dataset.value));}));
+custom.addEventListener('input',()=>{buttons.forEach(x=>x.classList.remove('active'));});
+document.getElementById('submit').addEventListener('click',()=>{const amount=custom.value.trim()?Number(custom.value):selected;openPayment(amount);});
+document.getElementById('think').addEventListener('click',()=>{document.getElementById('thinkOverlay').classList.add('show');});
+document.getElementById('closeThink').addEventListener('click',()=>{document.getElementById('thinkOverlay').classList.remove('show');toast('Thinking session paused. Ayush, the request is still waiting. 👀');});
+document.getElementById('thinkGenerous').addEventListener('click',()=>{document.getElementById('thinkOverlay').classList.remove('show');document.getElementById('generous').click();});
+document.getElementById('thinkOverlay').addEventListener('click',(e)=>{if(e.target.id==='thinkOverlay')document.getElementById('thinkOverlay').classList.remove('show');});
+document.getElementById('generous').addEventListener('click',()=>{custom.value='';toast('GENEROSITY CONFIRMED. Ayush has chosen the path of legends. 🏆');openPayment(500);});
+document.getElementById('back').addEventListener('click',()=>{document.getElementById('payment').style.display='none';document.body.classList.remove('payment-page-active');window.scrollTo({top:0,behavior:'smooth'});});
+const line='sudo send-money --to little-brother --min 500';let i=0;function type(){if(i<=line.length){document.getElementById('typed').textContent=line.slice(0,i++);setTimeout(type,48)}}setTimeout(type,2600);
+setTimeout(()=>{document.getElementById('diagnostics').innerHTML='Wallet balance: <span style="color:#ff83ad">₹0.00</span><br>Cause: too much month left at end of money.<br>Suggested fix: contact Ayush immediately.'},2100);
+</script></body></html>
